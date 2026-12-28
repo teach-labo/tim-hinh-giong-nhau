@@ -155,6 +155,16 @@ button{cursor:pointer;border:0;background:none}
   .tile{animation:none!important}.tile.hint{animation:none!important;transform:translateY(-6px)}
   *{transition-duration:.01ms!important}
 }
+html{overflow:hidden}
+#stage{position:fixed!important}
+#stage.port #brand{left:40px;top:40px}.port #intro{left:40px;top:160px;width:640px}
+.port #nameBox{left:40px;top:250px;width:640px}.port #modeBox{left:40px;top:350px}.port .mode{width:200px}
+.port #themeBox{left:40px;top:600px}
+.port #board_lb{left:40px;right:auto;top:670px;width:640px;height:470px;overflow:auto}
+.port #voiceBox{left:40px;right:auto;top:1165px;width:640px}
+.port #hud{gap:10px;padding:0 14px}.port .stat{min-width:52px}
+.port #board{left:-91px;top:430px;zoom:.88}
+.port .card{min-width:0;max-width:680px}
 </style>
 </head>
 <body>
@@ -257,7 +267,7 @@ button{cursor:pointer;border:0;background:none}
    Scale stage (màn ngang 16:9 cho PC)
    ===================================================== */
 const stage=document.getElementById('stage');
-function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){const st=stage,p=innerHeight>innerWidth,w=p?720:1280,h=p?1280:720;st.classList.toggle('port',p);st.style.width=w+'px';st.style.height=h+'px';st.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/w,innerHeight/h)})`}
 addEventListener('resize',fit);fit();
 const $=id=>document.getElementById(id);
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
